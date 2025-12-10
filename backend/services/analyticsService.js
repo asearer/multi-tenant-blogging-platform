@@ -20,18 +20,20 @@ export class AnalyticsService {
         totalUsers,
         totalComments,
         publishedPosts,
-        draftPosts
+        draftPosts,
       ] = await Promise.all([
         Post.count({ where: { TenantId: tenantId } }),
         User.count({ where: { TenantId: tenantId } }),
         Comment.count({
-          include: [{
-            model: Post,
-            where: { TenantId: tenantId }
-          }]
+          include: [
+            {
+              model: Post,
+              where: { TenantId: tenantId },
+            },
+          ],
         }),
         Post.count({ where: { TenantId: tenantId, status: 'published' } }),
-        Post.count({ where: { TenantId: tenantId, status: 'draft' } })
+        Post.count({ where: { TenantId: tenantId, status: 'draft' } }),
       ]);
 
       return {
@@ -40,7 +42,8 @@ export class AnalyticsService {
         totalComments,
         publishedPosts,
         draftPosts,
-        engagementRate: totalPosts > 0 ? (totalComments / totalPosts).toFixed(2) : 0
+        engagementRate:
+          totalPosts > 0 ? (totalComments / totalPosts).toFixed(2) : 0,
       };
     } catch (error) {
       console.error('Error getting platform stats:', error);
@@ -59,18 +62,18 @@ export class AnalyticsService {
           TenantId: tenantId,
           status: 'published',
           publishedAt: {
-            [Op.gte]: startDate
-          }
+            [Op.gte]: startDate,
+          },
         },
         include: [
           { model: User, attributes: ['username'] },
-          { model: Comment, where: { isApproved: true }, required: false }
+          { model: Comment, where: { isApproved: true }, required: false },
         ],
         order: [['viewCount', 'DESC']],
-        limit: 10
+        limit: 10,
       });
 
-      return posts.map(post => ({
+      return posts.map((post) => ({
         id: post.id,
         title: post.title,
         author: post.User?.username,
@@ -78,7 +81,8 @@ export class AnalyticsService {
         commentCount: post.Comments?.length || 0,
         publishedAt: post.publishedAt,
         readTime: post.readTime,
-        engagementScore: (post.viewCount * 0.6) + ((post.Comments?.length || 0) * 0.4)
+        engagementScore:
+          post.viewCount * 0.6 + (post.Comments?.length || 0) * 0.4,
       }));
     } catch (error) {
       console.error('Error getting post analytics:', error);
@@ -95,17 +99,17 @@ export class AnalyticsService {
           {
             model: Post,
             where: { status: 'published' },
-            required: false
+            required: false,
           },
           {
             model: Comment,
-            required: false
-          }
+            required: false,
+          },
         ],
-        attributes: ['id', 'username', 'email', 'role', 'createdAt']
+        attributes: ['id', 'username', 'email', 'role', 'createdAt'],
       });
 
-      return users.map(user => ({
+      return users.map((user) => ({
         id: user.id,
         username: user.username,
         email: user.email,
@@ -113,8 +117,11 @@ export class AnalyticsService {
         joinDate: user.createdAt,
         postsCount: user.Posts?.length || 0,
         commentsCount: user.Comments?.length || 0,
-        totalViews: user.Posts?.reduce((sum, post) => sum + (post.viewCount || 0), 0) || 0,
-        engagementScore: ((user.Posts?.length || 0) * 10) + ((user.Comments?.length || 0) * 2)
+        totalViews:
+          user.Posts?.reduce((sum, post) => sum + (post.viewCount || 0), 0) ||
+          0,
+        engagementScore:
+          (user.Posts?.length || 0) * 10 + (user.Comments?.length || 0) * 2,
       }));
     } catch (error) {
       console.error('Error getting user engagement:', error);
@@ -139,20 +146,20 @@ export class AnalyticsService {
       const posts = await Post.findAll({
         where: {
           TenantId: tenantId,
-          status: 'published'
+          status: 'published',
         },
         include: [
           { model: User, attributes: ['username'] },
-          { model: Comment, where: { isApproved: true }, required: false }
+          { model: Comment, where: { isApproved: true }, required: false },
         ],
         order: [
           ['viewCount', 'DESC'],
-          ['publishedAt', 'DESC']
+          ['publishedAt', 'DESC'],
         ],
-        limit
+        limit,
       });
 
-      return posts.map(post => ({
+      return posts.map((post) => ({
         id: post.id,
         title: post.title,
         excerpt: post.excerpt,
@@ -161,7 +168,7 @@ export class AnalyticsService {
         commentCount: post.Comments?.length || 0,
         publishedAt: post.publishedAt,
         readTime: post.readTime,
-        featuredImage: post.featuredImage
+        featuredImage: post.featuredImage,
       }));
     } catch (error) {
       console.error('Error getting trending posts:', error);
@@ -179,16 +186,16 @@ export class AnalyticsService {
         where: {
           TenantId: tenantId,
           publishedAt: {
-            [Op.between]: [startDate, endDate]
-          }
+            [Op.between]: [startDate, endDate],
+          },
         },
         include: [{ model: User, attributes: ['username'] }],
-        order: [['publishedAt', 'ASC']]
+        order: [['publishedAt', 'ASC']],
       });
 
       // Group posts by date
       const calendar = {};
-      posts.forEach(post => {
+      posts.forEach((post) => {
         const date = post.publishedAt.toISOString().split('T')[0];
         if (!calendar[date]) {
           calendar[date] = [];
@@ -197,7 +204,7 @@ export class AnalyticsService {
           id: post.id,
           title: post.title,
           author: post.User?.username,
-          status: post.status
+          status: post.status,
         });
       });
 

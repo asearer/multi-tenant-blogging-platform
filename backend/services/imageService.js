@@ -9,7 +9,7 @@ const uploadsDir = './uploads';
 const imagesDir = './uploads/images';
 const thumbnailsDir = './uploads/thumbnails';
 
-[uploadsDir, imagesDir, thumbnailsDir].forEach(dir => {
+[uploadsDir, imagesDir, thumbnailsDir].forEach((dir) => {
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
@@ -23,7 +23,7 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     const uniqueName = `${uuidv4()}-${Date.now()}${path.extname(file.originalname)}`;
     cb(null, uniqueName);
-  }
+  },
 });
 
 // File filter for images only
@@ -41,17 +41,12 @@ export const upload = multer({
   fileFilter: fileFilter,
   limits: {
     fileSize: 5 * 1024 * 1024, // 5MB limit
-  }
+  },
 });
 
 // Process and resize images
 export const processImage = async (filePath, options = {}) => {
-  const {
-    width = 800,
-    height = 600,
-    quality = 80,
-    format = 'jpeg'
-  } = options;
+  const { width = 800, height = 600, quality = 80, format = 'jpeg' } = options;
 
   const filename = path.basename(filePath, path.extname(filePath));
   const thumbnailPath = path.join(thumbnailsDir, `${filename}-thumb.${format}`);
@@ -73,8 +68,8 @@ export const processImage = async (filePath, options = {}) => {
         width: metadata.width,
         height: metadata.height,
         format: metadata.format,
-        size: fs.statSync(filePath).size
-      }
+        size: fs.statSync(filePath).size,
+      },
     };
   } catch (error) {
     console.error('Error processing image:', error);
@@ -88,15 +83,15 @@ export const deleteImage = async (filePath) => {
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
-    
+
     // Also delete thumbnail if it exists
     const filename = path.basename(filePath, path.extname(filePath));
     const thumbnailPath = path.join(thumbnailsDir, `${filename}-thumb.jpeg`);
-    
+
     if (fs.existsSync(thumbnailPath)) {
       fs.unlinkSync(thumbnailPath);
     }
-    
+
     return true;
   } catch (error) {
     console.error('Error deleting image:', error);

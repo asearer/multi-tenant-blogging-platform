@@ -107,6 +107,19 @@ npm install
 
 # Start the development server
 npm run dev
+
+### 5. Docker Setup (Recommended)
+
+Run the entire stack with Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+The application will be available at:
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:4001`
+- Database: `postgres:5432`
 ```
 
 The frontend will run on `http://localhost:3001`
@@ -229,6 +242,26 @@ multi-tenant_blogging_platform/
 - **Input Validation**: Server-side validation for all inputs
 - **CORS Protection**: Configurable cross-origin resource sharing
 - **SQL Injection Protection**: Sequelize ORM with parameterized queries
+
+## 💻 Development Standards
+
+### Linting & Formatting
+
+This project uses ESLint and Prettier to ensure code quality and consistent formatting.
+
+**Backend:**
+```bash
+cd backend
+npm run lint    # Check for issues
+npm run format  # Fix formatting
+```
+
+**Frontend:**
+```bash
+cd frontend
+npm run lint    # Check for issues
+npm run format  # Fix formatting
+```
 
 ## 🚀 Deployment
 

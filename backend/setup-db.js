@@ -6,7 +6,7 @@ async function setupDatabase() {
     host: config.database.host,
     port: config.database.port,
     user: config.database.user,
-    database: 'postgres' // Connect to default postgres database first
+    database: 'postgres', // Connect to default postgres database first
   };
 
   // Only add password if it's provided
@@ -22,7 +22,7 @@ async function setupDatabase() {
 
     // Check if database exists
     const dbExists = await client.query(
-      "SELECT 1 FROM pg_database WHERE datname = $1",
+      'SELECT 1 FROM pg_database WHERE datname = $1',
       [config.database.name]
     );
 
@@ -33,7 +33,6 @@ async function setupDatabase() {
     } else {
       console.log(`Database '${config.database.name}' already exists`);
     }
-
   } catch (error) {
     console.error('Error setting up database:', error.message);
   } finally {

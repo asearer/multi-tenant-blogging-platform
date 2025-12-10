@@ -1,29 +1,36 @@
-import { useState, useEffect } from 'react';
-import Layout from '../components/Layout';
-import { BookOpenIcon, UsersIcon, ShieldCheckIcon, ChartBarIcon } from '@heroicons/react/24/outline';
-import axios from 'axios';
-import Link from 'next/link';
-import { formatDistanceToNow } from 'date-fns';
+import { useState, useEffect } from 'react'
+import Layout from '../components/Layout'
+import {
+  BookOpenIcon,
+  UsersIcon,
+  ShieldCheckIcon,
+  ChartBarIcon,
+} from '@heroicons/react/24/outline'
+import axios from 'axios'
+import Link from 'next/link'
+import { formatDistanceToNow } from 'date-fns'
 
 export default function Home() {
-  const [recentPosts, setRecentPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [recentPosts, setRecentPosts] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetchRecentPosts();
-  }, []);
+    fetchRecentPosts()
+  }, [])
 
   const fetchRecentPosts = async () => {
     try {
       // Fetch posts from the default tenant (ID 1)
-      const response = await axios.get('http://localhost:4001/api/tenants/1/posts?status=published');
-      setRecentPosts(response.data.slice(0, 3)); // Show only 3 recent posts
+      const response = await axios.get(
+        'http://localhost:4001/api/tenants/1/posts?status=published'
+      )
+      setRecentPosts(response.data.slice(0, 3)) // Show only 3 recent posts
     } catch (error) {
-      console.error('Error fetching recent posts:', error);
+      console.error('Error fetching recent posts:', error)
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const features = [
     {
@@ -46,7 +53,7 @@ export default function Home() {
       description: 'Built-in analytics and insights for your content',
       icon: ChartBarIcon,
     },
-  ];
+  ]
 
   return (
     <Layout>
@@ -58,20 +65,15 @@ export default function Home() {
               Multi-Tenant Blogging Platform
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-600">
-              A powerful, scalable platform for managing multiple blogs with advanced features, 
-              role-based access control, and beautiful content management.
+              A powerful, scalable platform for managing multiple blogs with
+              advanced features, role-based access control, and beautiful
+              content management.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
-              <Link
-                href="/register"
-                className="btn-primary text-lg px-8 py-3"
-              >
+              <Link href="/register" className="btn-primary px-8 py-3 text-lg">
                 Get started
               </Link>
-              <Link
-                href="/blog"
-                className="btn-secondary text-lg px-8 py-3"
-              >
+              <Link href="/blog" className="btn-secondary px-8 py-3 text-lg">
                 View Blog
               </Link>
             </div>
@@ -83,12 +85,15 @@ export default function Home() {
       <div className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl lg:text-center">
-            <h2 className="text-base font-semibold leading-7 text-primary-600">Advanced Features</h2>
+            <h2 className="text-base font-semibold leading-7 text-primary-600">
+              Advanced Features
+            </h2>
             <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               Everything you need to build successful blogs
             </p>
             <p className="mt-6 text-lg leading-8 text-gray-600">
-              Our platform provides enterprise-grade features while maintaining simplicity and ease of use.
+              Our platform provides enterprise-grade features while maintaining
+              simplicity and ease of use.
             </p>
           </div>
           <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
@@ -96,7 +101,10 @@ export default function Home() {
               {features.map((feature) => (
                 <div key={feature.name} className="flex flex-col">
                   <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-gray-900">
-                    <feature.icon className="h-5 w-5 flex-none text-primary-600" aria-hidden="true" />
+                    <feature.icon
+                      className="h-5 w-5 flex-none text-primary-600"
+                      aria-hidden="true"
+                    />
                     {feature.name}
                   </dt>
                   <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-600">
@@ -113,7 +121,9 @@ export default function Home() {
       <div className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl lg:text-center">
-            <h2 className="text-base font-semibold leading-7 text-primary-600">Latest Content</h2>
+            <h2 className="text-base font-semibold leading-7 text-primary-600">
+              Latest Content
+            </h2>
             <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               Recent blog posts
             </p>
@@ -121,11 +131,16 @@ export default function Home() {
               Check out the latest content from our community of writers.
             </p>
           </div>
-          
+
           {loading ? (
             <div className="mt-16 text-center">
-              <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
-                <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">Loading...</span>
+              <div
+                className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"
+                role="status"
+              >
+                <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
+                  Loading...
+                </span>
               </div>
             </div>
           ) : recentPosts.length > 0 ? (
@@ -134,7 +149,9 @@ export default function Home() {
                 <article key={post.id} className="flex flex-col items-start">
                   <div className="flex items-center gap-x-4 text-xs">
                     <time dateTime={post.publishedAt} className="text-gray-500">
-                      {formatDistanceToNow(new Date(post.publishedAt), { addSuffix: true })}
+                      {formatDistanceToNow(new Date(post.publishedAt), {
+                        addSuffix: true,
+                      })}
                     </time>
                     <span className="relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100">
                       {post.User?.username || 'Anonymous'}
@@ -161,7 +178,7 @@ export default function Home() {
               <p>No posts available yet. Be the first to create content!</p>
             </div>
           )}
-          
+
           <div className="mt-16 text-center">
             <Link href="/blog" className="btn-primary">
               View all posts
@@ -170,5 +187,5 @@ export default function Home() {
         </div>
       </div>
     </Layout>
-  );
+  )
 }

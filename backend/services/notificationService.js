@@ -4,9 +4,9 @@ export class NotificationService {
   constructor(server) {
     this.io = new Server(server, {
       cors: {
-        origin: "http://localhost:3001",
-        methods: ["GET", "POST"]
-      }
+        origin: 'http://localhost:3001',
+        methods: ['GET', 'POST'],
+      },
     });
 
     this.connectedUsers = new Map(); // userId -> socketId
@@ -76,10 +76,10 @@ export class NotificationService {
         postId,
         commentId: comment.id,
         author: comment.User?.username || comment.authorName,
-        content: comment.content
+        content: comment.content,
       },
       timestamp: new Date(),
-      read: false
+      read: false,
     };
 
     // Notify post author
@@ -89,7 +89,7 @@ export class NotificationService {
     this.sendToTenant(tenantId, {
       ...notification,
       title: 'Comment Requires Approval',
-      message: `New comment requires approval on post ID: ${postId}`
+      message: `New comment requires approval on post ID: ${postId}`,
     });
   }
 
@@ -102,10 +102,10 @@ export class NotificationService {
       data: {
         postId: post.id,
         title: post.title,
-        author: post.User?.username
+        author: post.User?.username,
       },
       timestamp: new Date(),
-      read: false
+      read: false,
     };
 
     this.sendToTenant(tenantId, notification);
@@ -120,10 +120,10 @@ export class NotificationService {
       data: {
         commentId: comment.id,
         postId: comment.PostId,
-        content: comment.content
+        content: comment.content,
       },
       timestamp: new Date(),
-      read: false
+      read: false,
     };
 
     this.sendToUser(commentAuthorId, notification);
@@ -137,10 +137,10 @@ export class NotificationService {
       message: `Your role has been changed to: ${newRole}`,
       data: {
         newRole,
-        timestamp: new Date()
+        timestamp: new Date(),
       },
       timestamp: new Date(),
-      read: false
+      read: false,
     };
 
     this.sendToUser(userId, notification);
@@ -154,7 +154,7 @@ export class NotificationService {
       message,
       level, // info, warning, error
       timestamp: new Date(),
-      read: false
+      read: false,
     };
 
     this.sendToTenant(tenantId, notification);

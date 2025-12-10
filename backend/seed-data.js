@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 
 const samplePosts = [
   {
-    title: "Getting Started with Multi-Tenant Blogging",
+    title: 'Getting Started with Multi-Tenant Blogging',
     content: `# Getting Started with Multi-Tenant Blogging
 
 Welcome to the future of content management! Multi-tenant blogging platforms are revolutionizing how organizations manage their digital presence.
@@ -27,12 +27,13 @@ Multi-tenancy is an architecture where a single instance of software serves mult
 4. **Start Publishing**: Begin creating content
 
 The possibilities are endless with this powerful architecture!`,
-    excerpt: "Discover the power of multi-tenant blogging platforms and how they can transform your content management strategy.",
+    excerpt:
+      'Discover the power of multi-tenant blogging platforms and how they can transform your content management strategy.',
     status: 'published',
-    readTime: 5
+    readTime: 5,
   },
   {
-    title: "The Art of Content Creation in 2024",
+    title: 'The Art of Content Creation in 2024',
     content: `# The Art of Content Creation in 2024
 
 Content creation has evolved dramatically over the past decade. In 2024, successful content creators need to master multiple formats and platforms.
@@ -68,12 +69,13 @@ Encourage your community to create content.
 - **Analytics**: Track what works and optimize
 
 Remember, great content is not just about writing—it's about creating value for your audience.`,
-    excerpt: "Master the fundamentals of modern content creation and learn strategies that will help you stand out in 2024.",
+    excerpt:
+      'Master the fundamentals of modern content creation and learn strategies that will help you stand out in 2024.',
     status: 'published',
-    readTime: 8
+    readTime: 8,
   },
   {
-    title: "Building a Successful Blog Community",
+    title: 'Building a Successful Blog Community',
     content: `# Building a Successful Blog Community
 
 Creating great content is only half the battle. Building an engaged community around your blog is what separates successful bloggers from the rest.
@@ -123,12 +125,13 @@ Track these metrics to measure your community's health:
 - **Return Visitors**: Are people coming back?
 
 Building a community takes time, but the rewards are worth it. Start today and watch your blog transform from a publication into a thriving community.`,
-    excerpt: "Learn proven strategies for building an engaged community around your blog and turning readers into loyal followers.",
+    excerpt:
+      'Learn proven strategies for building an engaged community around your blog and turning readers into loyal followers.',
     status: 'published',
-    readTime: 12
+    readTime: 12,
   },
   {
-    title: "SEO Strategies for Blog Growth",
+    title: 'SEO Strategies for Blog Growth',
     content: `# SEO Strategies for Blog Growth
 
 Search Engine Optimization (SEO) is crucial for driving organic traffic to your blog. Here are proven strategies to improve your search rankings.
@@ -182,12 +185,13 @@ Quality backlinks are still important:
 - **Social Media**: Share your content on social platforms
 
 Remember, SEO is a long-term strategy. Focus on creating valuable content and the rankings will follow.`,
-    excerpt: "Master the essential SEO strategies that will help your blog rank higher in search results and drive more organic traffic.",
+    excerpt:
+      'Master the essential SEO strategies that will help your blog rank higher in search results and drive more organic traffic.',
     status: 'published',
-    readTime: 10
+    readTime: 10,
   },
   {
-    title: "Monetizing Your Blog: A Complete Guide",
+    title: 'Monetizing Your Blog: A Complete Guide',
     content: `# Monetizing Your Blog: A Complete Guide
 
 Turning your blog into a profitable business requires strategy, patience, and multiple revenue streams. Here's how to monetize effectively.
@@ -273,12 +277,13 @@ Turning your blog into a profitable business requires strategy, patience, and mu
 - **Analytics**: Track what works and optimize accordingly
 
 Remember, successful monetization starts with a strong foundation of valuable content and an engaged audience.`,
-    excerpt: "Discover proven strategies for turning your blog into a profitable business with multiple revenue streams.",
+    excerpt:
+      'Discover proven strategies for turning your blog into a profitable business with multiple revenue streams.',
     status: 'published',
-    readTime: 15
+    readTime: 15,
   },
   {
-    title: "The Future of Blogging: Trends to Watch",
+    title: 'The Future of Blogging: Trends to Watch',
     content: `# The Future of Blogging: Trends to Watch
 
 The blogging landscape is constantly evolving. Here are the key trends that will shape the future of content creation.
@@ -392,43 +397,50 @@ Readers want information quickly:
 - **Brand Consistency**: Maintain your voice across all platforms
 
 The future of blogging is exciting and full of opportunities. By staying ahead of these trends, you can position yourself for long-term success in the evolving content landscape.`,
-    excerpt: "Explore the emerging trends that will shape the future of blogging and learn how to prepare for what's coming next.",
+    excerpt:
+      "Explore the emerging trends that will shape the future of blogging and learn how to prepare for what's coming next.",
     status: 'published',
-    readTime: 18
-  }
+    readTime: 18,
+  },
 ];
 
 const sampleComments = [
   {
-    content: "This is exactly what I needed! The multi-tenant approach makes so much sense for our organization.",
-    authorName: "Sarah Johnson",
-    authorEmail: "sarah.j@example.com"
+    content:
+      'This is exactly what I needed! The multi-tenant approach makes so much sense for our organization.',
+    authorName: 'Sarah Johnson',
+    authorEmail: 'sarah.j@example.com',
   },
   {
-    content: "Great insights on content creation. I especially liked the section about understanding your audience.",
-    authorName: "Mike Chen",
-    authorEmail: "mike.chen@example.com"
+    content:
+      'Great insights on content creation. I especially liked the section about understanding your audience.',
+    authorName: 'Mike Chen',
+    authorEmail: 'mike.chen@example.com',
   },
   {
-    content: "Building community is so important. I've seen a huge difference in engagement since I started responding to every comment.",
-    authorName: "Emily Rodriguez",
-    authorEmail: "emily.r@example.com"
+    content:
+      "Building community is so important. I've seen a huge difference in engagement since I started responding to every comment.",
+    authorName: 'Emily Rodriguez',
+    authorEmail: 'emily.r@example.com',
   },
   {
-    content: "These SEO strategies are gold! I've already implemented a few and seeing results.",
-    authorName: "David Kim",
-    authorEmail: "david.kim@example.com"
+    content:
+      "These SEO strategies are gold! I've already implemented a few and seeing results.",
+    authorName: 'David Kim',
+    authorEmail: 'david.kim@example.com',
   },
   {
-    content: "The monetization guide is comprehensive. I'm going to start with affiliate marketing and build from there.",
-    authorName: "Lisa Thompson",
-    authorEmail: "lisa.t@example.com"
+    content:
+      "The monetization guide is comprehensive. I'm going to start with affiliate marketing and build from there.",
+    authorName: 'Lisa Thompson',
+    authorEmail: 'lisa.t@example.com',
   },
   {
-    content: "AI in content creation is fascinating. I'm excited to see how it evolves.",
-    authorName: "Alex Morgan",
-    authorEmail: "alex.m@example.com"
-  }
+    content:
+      "AI in content creation is fascinating. I'm excited to see how it evolves.",
+    authorName: 'Alex Morgan',
+    authorEmail: 'alex.m@example.com',
+  },
 ];
 
 async function seedDatabase() {
@@ -436,16 +448,24 @@ async function seedDatabase() {
     console.log('🌱 Starting database seeding...');
 
     // Get the default tenant
-    const defaultTenant = await Tenant.findOne({ where: { subdomain: 'default' } });
+    const defaultTenant = await Tenant.findOne({
+      where: { subdomain: 'default' },
+    });
     if (!defaultTenant) {
-      console.error('❌ Default tenant not found. Please run the setup-db script first.');
+      console.error(
+        '❌ Default tenant not found. Please run the setup-db script first.'
+      );
       return;
     }
 
     // Get the admin user
-    const adminUser = await User.findOne({ where: { email: 'admin@example.com' } });
+    const adminUser = await User.findOne({
+      where: { email: 'admin@example.com' },
+    });
     if (!adminUser) {
-      console.error('❌ Admin user not found. Please run the setup-db script first.');
+      console.error(
+        '❌ Admin user not found. Please run the setup-db script first.'
+      );
       return;
     }
 
@@ -456,19 +476,21 @@ async function seedDatabase() {
         email: 'creator@example.com',
         password: await bcrypt.hash('creator123', 10),
         role: 'author',
-        TenantId: defaultTenant.id
+        TenantId: defaultTenant.id,
       },
       {
         username: 'blogger2024',
         email: 'blogger@example.com',
         password: await bcrypt.hash('blogger123', 10),
         role: 'author',
-        TenantId: defaultTenant.id
-      }
+        TenantId: defaultTenant.id,
+      },
     ];
 
     for (const userData of additionalUsers) {
-      const existingUser = await User.findOne({ where: { email: userData.email } });
+      const existingUser = await User.findOne({
+        where: { email: userData.email },
+      });
       if (!existingUser) {
         await User.create(userData);
         console.log(`✅ Created user: ${userData.username}`);
@@ -482,7 +504,9 @@ async function seedDatabase() {
         ...postData,
         UserId: adminUser.id,
         TenantId: defaultTenant.id,
-        publishedAt: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000) // Random date in last 30 days
+        publishedAt: new Date(
+          Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000
+        ), // Random date in last 30 days
       });
       createdPosts.push(post);
       console.log(`✅ Created post: ${post.title}`);
@@ -492,12 +516,14 @@ async function seedDatabase() {
     for (let i = 0; i < sampleComments.length; i++) {
       const comment = sampleComments[i];
       const post = createdPosts[i % createdPosts.length]; // Distribute comments across posts
-      
+
       await Comment.create({
         ...comment,
         PostId: post.id,
         isApproved: true,
-        createdAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000) // Random date in last 7 days
+        createdAt: new Date(
+          Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000
+        ), // Random date in last 7 days
       });
       console.log(`✅ Created comment on: ${post.title}`);
     }
@@ -509,10 +535,11 @@ async function seedDatabase() {
     }
 
     console.log('🎉 Database seeding completed successfully!');
-    console.log(`📊 Created ${createdPosts.length} posts with ${sampleComments.length} comments`);
+    console.log(
+      `📊 Created ${createdPosts.length} posts with ${sampleComments.length} comments`
+    );
     console.log(`👥 Added ${additionalUsers.length} additional users`);
     console.log('🚀 Your demo platform is now ready with sample content!');
-
   } catch (error) {
     console.error('❌ Error seeding database:', error);
   }
